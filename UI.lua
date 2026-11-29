@@ -190,9 +190,16 @@ end
 -- Window shell: header, skill bar, rank banner, tabs
 ----------------------------------------------------------------------
 
+-- Saved from the window's screen position, so it is right even when the
+-- window was glued to the profession window before being moved.
 local function SavePosition()
-    local point, _, relativePoint, x, y = frame:GetPoint()
-    ns.db.position = { point, relativePoint, x, y }
+    local left, top = frame:GetLeft(), frame:GetTop()
+    if left and top then
+        ns.db.position = { "TOPLEFT", "BOTTOMLEFT", left, top }
+    else
+        local point, _, relativePoint, x, y = frame:GetPoint()
+        ns.db.position = { point, relativePoint, x, y }
+    end
 end
 
 local function RestorePosition()
@@ -645,14 +652,20 @@ function ns.ShowWindow(tab)
 end
 
 -- Opens the window glued to the right of another frame (the profession
--- window). Returns true if this call opened it.
+-- window), or where the player last moved it. Returns true if this call
+-- opened it.
 function ns.ShowNextTo(anchor)
     ns.CreateUI()
     if frame:IsShown() or not anchor then
         return false
     end
     frame:ClearAllPoints()
-    frame:SetPoint("TOPLEFT", anchor, "TOPRIGHT", 6, 0)
+    if ns.db.position then
+        -- The player has moved the window: open it where they left it.
+        RestorePosition()
+    else
+        frame:SetPoint("TOPLEFT", anchor, "TOPRIGHT", 6, 0)
+    end
     frame:Show()
     ns.SelectTab(ns.db.tab or "step")
     return true
