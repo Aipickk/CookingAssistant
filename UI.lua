@@ -595,7 +595,7 @@ local function RefreshShopPage(skill)
     end
 
     if shown == 0 then
-        ui.shopEmpty:SetText(L["SHOPPING_NOTHING"])
+        ui.shopEmpty:SetText(skill and L["SHOPPING_NOTHING"] or L["NOT_LEARNED_HINT"])
         ui.shopEmpty:Show()
     else
         ui.shopEmpty:Hide()

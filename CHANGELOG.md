@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Fix: when you switch profession with the tabs of the profession window, the window now follows: it opens for Cooking and closes for any other profession, so the assistants no longer stack on top of each other.
+- Fix: the shopping list no longer says "Nothing left" when the profession is not learned yet.
+
 ## 1.0.1
 
 - Fix: Cooking is now found on every client. The addon checked only the first two professions given by the game, while Cooking comes after them; it now checks every profession, then the skill list.
@@ -19,6 +24,11 @@
 ---
 
 # Journal des modifications
+
+## 1.0.2
+
+- Correction : quand tu changes de métier avec les onglets de la fenêtre de métier, la fenêtre suit maintenant : elle s'ouvre pour la Cuisine et se ferme pour tout autre métier, les assistants ne s'empilent plus les uns sur les autres.
+- Correction : la liste de courses n'affiche plus « Plus rien » quand le métier n'est pas encore appris.
 
 ## 1.0.1
 

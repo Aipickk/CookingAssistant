@@ -363,15 +363,14 @@ local function IsOurProfessionOpen()
 end
 
 local autoOpened = false
+local watcher, seenOpen
 
-local function OnProfessionShown()
-    if not ns.db.autoOpen or not IsOurProfessionOpen() then
-        return
+local function StopWatching()
+    if watcher then
+        watcher:Cancel()
+        watcher = nil
     end
-    local anchor = ProfessionFrame()
-    if ns.ShowNextTo then
-        autoOpened = ns.ShowNextTo(anchor)
-    end
+    seenOpen = false
 end
 
 local function OnProfessionClosed()
@@ -379,6 +378,40 @@ local function OnProfessionClosed()
         ns.HideAutoOpened()
     end
     autoOpened = false
+    StopWatching()
+end
+
+-- The profession window can switch from one profession to another with
+-- its own tabs without closing. So while it is open, the window follows
+-- the profession it shows: it opens next to it for our profession, and
+-- the copy we opened ourselves closes for any other profession.
+local function SyncWithProfession()
+    local anchor = ProfessionFrame()
+    local shown = anchor and anchor:IsShown()
+    if not shown then
+        if seenOpen then
+            OnProfessionClosed()
+        end
+        return
+    end
+    seenOpen = true
+    if ns.db.autoOpen and IsOurProfessionOpen() then
+        if not autoOpened and ns.ShowNextTo then
+            autoOpened = ns.ShowNextTo(anchor)
+        end
+    elseif autoOpened then
+        if ns.HideAutoOpened then
+            ns.HideAutoOpened()
+        end
+        autoOpened = false
+    end
+end
+
+local function OnProfessionShown()
+    SyncWithProfession()
+    if not watcher and C_Timer and C_Timer.NewTicker then
+        watcher = C_Timer.NewTicker(0.25, SyncWithProfession)
+    end
 end
 
 ns.OnProfessionShown, ns.OnProfessionClosed = OnProfessionShown, OnProfessionClosed
