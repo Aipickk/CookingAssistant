@@ -466,14 +466,28 @@ local function IsOurProfessionOpen()
 end
 
 local autoOpened = false
-local watcher, seenOpen
+local watcher, seenOpen, lastKey, suspended
+
+-- Which profession the profession window shows (nil while it loads).
+local function CurrentProfessionKey()
+    if C_TradeSkillUI and C_TradeSkillUI.GetBaseProfessionInfo then
+        local info = C_TradeSkillUI.GetBaseProfessionInfo()
+        if info then
+            return info.professionID or info.skillLineID or info.professionName
+        end
+    end
+    if GetTradeSkillLine then
+        return GetTradeSkillLine()
+    end
+    return nil
+end
 
 local function StopWatching()
     if watcher then
         watcher:Cancel()
         watcher = nil
     end
-    seenOpen = false
+    seenOpen, lastKey = false, nil
 end
 
 local function OnProfessionClosed()
@@ -481,13 +495,22 @@ local function OnProfessionClosed()
         ns.HideAutoOpened()
     end
     autoOpened = false
+    -- A window the player had open before is shown again.
+    if suspended and ns.ResumeWindow then
+        ns.ResumeWindow()
+    end
+    suspended = false
     StopWatching()
 end
 
 -- The profession window can switch from one profession to another with
--- its own tabs without closing. So while it is open, the window follows
--- the profession it shows: it opens next to it for our profession, and
--- the copy we opened ourselves closes for any other profession.
+-- its own tabs without closing. So while it is open, only the assistant of
+-- the profession it shows stays on screen: ours opens next to it (or where
+-- the player moved it) on our tab, and for any other tab the copy we
+-- opened closes, while a window the player opened himself (minimap
+-- button, command) is hidden until our tab comes back or the profession
+-- window closes. This runs only when the shown profession changes, so the
+-- player can still open our window by hand on another tab.
 local function SyncWithProfession()
     local anchor = ProfessionFrame()
     local shown = anchor and anchor:IsShown()
@@ -498,8 +521,18 @@ local function SyncWithProfession()
         return
     end
     seenOpen = true
-    if ns.db.autoOpen and IsOurProfessionOpen() then
-        if not autoOpened and ns.ShowNextTo then
+    local key = CurrentProfessionKey()
+    if key == nil or key == lastKey then
+        return
+    end
+    lastKey = key
+    if IsOurProfessionOpen() then
+        if suspended then
+            if ns.ResumeWindow then
+                ns.ResumeWindow()
+            end
+            suspended = false
+        elseif ns.db.autoOpen and not autoOpened and ns.ShowNextTo then
             autoOpened = ns.ShowNextTo(anchor)
         end
     elseif autoOpened then
@@ -507,6 +540,8 @@ local function SyncWithProfession()
             ns.HideAutoOpened()
         end
         autoOpened = false
+    elseif ns.SuspendWindow and ns.SuspendWindow() then
+        suspended = true
     end
 end
 

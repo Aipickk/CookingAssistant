@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Fix: a window opened with the minimap button no longer stays on screen when the profession window shows another profession, so the assistants no longer stack. It comes back on its own profession tab, and when the profession window closes.
+
 ## 1.1.0
 
 - New "For you" tab: the best Well Fed dish for your level for each bonus that matters to your class, with its ingredients, whether you know the recipe, and where to get it (trainer, vendor, monster, quest). When the best dish is out of reach, it also shows the best one you can already make. "All bonuses" shows every bonus.
@@ -39,6 +43,10 @@
 ---
 
 # Journal des modifications
+
+## 1.1.1
+
+- Correction : une fenêtre ouverte avec le bouton de la minicarte ne reste plus à l'écran quand la fenêtre de métier affiche un autre métier, les assistants ne s'empilent plus. Elle revient sur l'onglet de son métier, et quand la fenêtre de métier se ferme.
 
 ## 1.1.0
 
