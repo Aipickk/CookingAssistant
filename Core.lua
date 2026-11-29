@@ -23,17 +23,44 @@ function ns.GetSpellIcon(spellID)
 end
 
 -- Item names can be missing until the client has loaded them. In that
--- case we ask for the data and return nil; GET_ITEM_INFO_RECEIVED will
--- refresh the window when it arrives.
+-- case we ask the server for the data and return nil; the window refreshes
+-- when the data arrives (GET_ITEM_INFO_RECEIVED or ITEM_DATA_LOAD_RESULT,
+-- depending on the client), and also retries by itself every second for a
+-- while in case neither event comes.
+local waiting, retries = false, 0
+
+local function WaitForItems()
+    if waiting or retries >= 30 then
+        return
+    end
+    waiting = true
+    C_Timer.After(1, function()
+        waiting = false
+        retries = retries + 1
+        if ns.Refresh then
+            ns.Refresh()
+        end
+    end)
+end
+
+function ns.OnItemDataReceived()
+    retries = 0
+end
+
 function ns.GetItemName(itemID)
     local name
     if C_Item and C_Item.GetItemNameByID then
         name = C_Item.GetItemNameByID(itemID)
-    elseif GetItemInfo then
+    end
+    if not name and GetItemInfo then
+        -- On older clients this call also asks the server for the item.
         name = GetItemInfo(itemID)
     end
-    if not name and C_Item and C_Item.RequestLoadItemDataByID then
-        C_Item.RequestLoadItemDataByID(itemID)
+    if not name then
+        if C_Item and C_Item.RequestLoadItemDataByID then
+            C_Item.RequestLoadItemDataByID(itemID)
+        end
+        WaitForItems()
     end
     return name
 end
@@ -489,6 +516,11 @@ local function SafeRegister(event)
 end
 
 eventFrame:SetScript("OnEvent", function(_, event, arg1)
+    if event == "GET_ITEM_INFO_RECEIVED" or event == "ITEM_DATA_LOAD_RESULT" then
+        ns.OnItemDataReceived()
+        ns.QueueRefresh()
+        return
+    end
     if event == "TRADE_SKILL_SHOW" then
         C_Timer.After(0, OnProfessionShown)
         ns.QueueRefresh()
@@ -516,6 +548,7 @@ SafeRegister("CHAT_MSG_SKILL")
 SafeRegister("BAG_UPDATE_DELAYED")
 SafeRegister("BANKFRAME_OPENED")
 SafeRegister("GET_ITEM_INFO_RECEIVED")
+SafeRegister("ITEM_DATA_LOAD_RESULT")
 SafeRegister("TRADE_SKILL_LIST_UPDATE")
 SafeRegister("PLAYER_LEVEL_UP")
 SafeRegister("TRADE_SKILL_SHOW")

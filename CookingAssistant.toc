@@ -4,7 +4,7 @@
 ## Notes: Shows your next Cooking step from 1 to 300, where to get each recipe and ingredient, and a shopping list.
 ## Notes-frFR: Affiche ta prochaine étape de Cuisine de 1 à 300, où trouver chaque recette et ingrédient, et une liste de courses.
 ## Author: Aipickk
-## Version: 1.0.3
+## Version: 1.0.4
 ## Category: Professions
 ## Category-frFR: Métiers
 ## IconTexture: Interface\AddOns\CookingAssistant\Media\Logo

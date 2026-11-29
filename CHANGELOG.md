@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Fix: item names no longer stay on "Loading..." for items your character has never seen. The addon now also listens to the game's other item-data event and retries by itself for a few seconds.
+
 ## 1.0.3
 
 - Fix: once you have moved the window, it now opens where you left it, also when it opens by itself with the profession window or when you switch profession tabs. `/cka reset` puts it back next to the profession window.
@@ -28,6 +32,10 @@
 ---
 
 # Journal des modifications
+
+## 1.0.4
+
+- Correction : les noms d'objets ne restent plus bloqués sur « Chargement... » pour les objets que ton personnage n'a jamais vus. L'addon écoute maintenant aussi l'autre événement du jeu qui annonce les données d'objet, et réessaie tout seul pendant quelques secondes.
 
 ## 1.0.3
 
