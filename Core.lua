@@ -61,19 +61,24 @@ end
 ----------------------------------------------------------------------
 
 -- Returns skill, maxSkill, or nil if Cooking is not learned.
+-- GetProfessions lists Cooking after the two main professions (and may
+-- not list it at all on some clients), so every entry is checked, then
+-- the skill list.
 function ns.GetProfessionSkill()
     if GetProfessions and GetProfessionInfo then
-        local prof1, prof2 = GetProfessions()
-        for _, index in pairs({ prof1, prof2 }) do
-            local _, _, rank, maxRank, _, _, skillLine = GetProfessionInfo(index)
-            if skillLine == ns.SKILL_LINE then
-                return rank, maxRank
+        local list = { GetProfessions() }
+        for i = 1, select("#", GetProfessions()) do
+            local index = list[i]
+            if index then
+                local _, _, rank, maxRank, _, _, skillLine = GetProfessionInfo(index)
+                if skillLine == ns.SKILL_LINE then
+                    return rank, maxRank
+                end
             end
         end
-        return nil
     end
 
-    -- Older clients: read the skill list and match the localized name.
+    -- Skill list: match the localized name.
     if GetNumSkillLines and GetSkillLineInfo then
         local wanted = ns.GetSpellName(ns.PROFESSION_SPELL)
         for i = 1, GetNumSkillLines() do

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Fix: Cooking is now found on every client. The addon checked only the first two professions given by the game, while Cooking comes after them; it now checks every profession, then the skill list.
+
 ## 1.0.0
 
 - First release for WoW Forever (interface 16001).
@@ -15,6 +19,10 @@
 ---
 
 # Journal des modifications
+
+## 1.0.1
+
+- Correction : la Cuisine est maintenant trouvée sur tous les clients. L'addon ne regardait que les deux premiers métiers donnés par le jeu, alors que la Cuisine vient après ; il regarde maintenant tous les métiers, puis la liste des compétences.
 
 ## 1.0.0
 
