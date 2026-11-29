@@ -11,6 +11,7 @@
 - Reminds you to train the next rank when you reach it. For Expert, it tells you which book to buy and who sells it; for Artisan, which quest to do and where.
 - Reminder that your Basic Campfire spell is enough to cook anywhere.
 - Shopping list from your current skill to 300, with a progress bar per ingredient and a button to hide what you already have.
+- "For you" tab: for each bonus that matters to your class (for example Agility, Attack Power and Stamina for a Hunter), the best Well Fed dish you can eat at your level, with its ingredients and whether you already know the recipe, can learn it now, or need more skill. It tells you where to get the recipe (trainer, vendor and zone, monster with zone and level, quest), and when the best dish is still out of reach, the best one you can already make. A button shows every bonus (Spirit, Crit, Armor, Fishing...). Recipes only the other faction can get are left out.
 - Opens by itself next to the Cooking window, and closes with it. You can turn this off in the settings.
 - Recipe and item names come from the game, so they appear in your client's language. The interface is in English and French.
 - Hover a recipe or an ingredient to see its tooltip.
@@ -19,6 +20,7 @@
 
 - `/cka` or `/cuisine`: show or hide the window
 - `/cka list` or `/cuisine courses`: open the shopping list tab
+- `/cka food` or `/cuisine plats`: open the "For you" tab
 - `/cka reset`: move the window back to its default position
 - `/cka minimap` or `/cuisine minicarte`: show or hide the minimap button
 - `/cka help` or `/cuisine aide`: list the commands
@@ -32,6 +34,7 @@
 
 - The bank is only counted after you have opened it once in the session.
 - The route follows Wowhead's WoW Forever Cooking leveling guide (November 2026). Craft counts are estimates: each craft does not always give a skill point.
+- Dishes, bonuses and recipe sources come from Wowhead's WoW Forever database (November 2026). Known recipes are read from the Cooking window: open it once so the "For you" tab knows them.
 
 ## License
 
@@ -52,6 +55,7 @@ MIT. Made by Aipickk.
 - Te rappelle d'apprendre le rang suivant au bon moment. Pour Expert, il te dit quel livre acheter et chez qui ; pour Artisan, quelle quête faire et où.
 - Rappel : ton sort Feu de camp suffit pour cuisiner n'importe où.
 - Liste de courses de ta compétence actuelle jusqu'à 300, avec une barre de progression par ingrédient et un bouton pour masquer ce que tu as déjà.
+- Onglet « Pour toi » : pour chaque bonus utile à ta classe (par exemple Agilité, puissance d'attaque et Endurance pour un Chasseur), le meilleur plat « Bien nourri » que tu peux manger à ton niveau, avec ses ingrédients et si tu connais déjà la recette, si tu peux l'apprendre maintenant ou s'il te faut plus de compétence. Il dit où trouver la recette (maître, vendeur et zone, monstre avec zone et niveau, quête) et, quand le meilleur plat est encore hors de portée, le meilleur que tu peux déjà faire. Un bouton affiche tous les bonus (Esprit, critique, armure, Pêche...). Les recettes réservées à l'autre faction ne sont pas proposées.
 - S'ouvre tout seul à côté de la fenêtre de Cuisine et se ferme avec elle. Tu peux le désactiver dans les réglages.
 - Les noms des recettes et des objets viennent du jeu, dans la langue de ton client. L'interface est en français et en anglais.
 - Survole une recette ou un ingrédient pour voir son infobulle.
@@ -59,7 +63,8 @@ MIT. Made by Aipickk.
 ## Commandes
 
 - `/cuisine` ou `/cka` : afficher ou cacher la fenêtre
-- `/cuisine courses` ou `/cka list` : ouvrir l'onglet liste de courses
+- `/cuisine courses` ou `/cka list` : ouvrir l'onglet Courses
+- `/cuisine plats` ou `/cka food` : ouvrir l'onglet « Pour toi »
 - `/cuisine reset` : replacer la fenêtre à sa position de départ
 - `/cuisine minicarte` ou `/cka minimap` : afficher ou cacher le bouton de la minicarte
 - `/cuisine aide` ou `/cka help` : lister les commandes
@@ -73,6 +78,7 @@ MIT. Made by Aipickk.
 
 - La banque n'est comptée qu'après l'avoir ouverte une fois dans la session.
 - La route suit le guide de montée de Cuisine de Wowhead pour WoW Forever (novembre 2026). Le nombre de préparations est une estimation : chaque préparation ne donne pas toujours un point.
+- Les plats, leurs bonus et les sources des recettes viennent de la base de données Wowhead WoW Forever (novembre 2026). Les recettes connues sont lues dans la fenêtre de Cuisine : ouvre-la une fois pour que l'onglet « Pour toi » les connaisse.
 
 ## Licence
 

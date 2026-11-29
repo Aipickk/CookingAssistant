@@ -231,17 +231,8 @@ function ns.ToolsNeeded(skill)
     return result
 end
 
--- Zone name in the player's language, from an area ID.
-function ns.ZoneName(areaID)
-    if not areaID or areaID <= 0 then
-        return nil
-    end
-    local info = C_Map and C_Map.GetAreaInfo and C_Map.GetAreaInfo(areaID)
-    if type(info) == "table" then
-        info = info.name
-    end
-    return info
-end
+-- Where to get recipes (vendors, monsters, quests) comes from Sources.lua,
+-- shared with the other Aipickk profession addons.
 
 local function SideOK(side)
     if not side or side == "AH" then
@@ -263,68 +254,6 @@ local function ZoneList(zones, max)
         end
     end
     return table.concat(names, ", ")
-end
-
--- "Name (Zone)" for up to "max" vendors of the player's faction.
-function ns.VendorText(vendors, max)
-    local parts = {}
-    for _, v in ipairs(vendors or {}) do
-        if SideOK(v[3]) and #parts < (max or 2) then
-            local zone = ZoneList(v[2], 1)
-            parts[#parts + 1] = zone ~= "" and string.format("%s (%s)", v[1], zone) or v[1]
-        end
-    end
-    return table.concat(parts, ns.L["OR"])
-end
-
--- "Monster (Zone, level 20-21)" for up to "max" monsters.
-function ns.DropText(source, max)
-    local parts = {}
-    for _, d in ipairs(source.drops or {}) do
-        if #parts < (max or 2) then
-            local zone = ZoneList(d[2], 1)
-            local level = d[3] ~= "" and string.format(ns.L["LEVEL_RANGE"], d[3]) or nil
-            local extra = {}
-            if zone ~= "" then extra[#extra + 1] = zone end
-            if level then extra[#extra + 1] = level end
-            parts[#parts + 1] = #extra > 0 and string.format("%s (%s)", d[1], table.concat(extra, ", ")) or d[1]
-        end
-    end
-    local text = table.concat(parts, ns.L["OR"])
-    if (source.dropCount or 0) > #parts then
-        text = text .. string.format(ns.L["AND_MORE"], source.dropCount - #parts)
-    end
-    return text
-end
-
-function ns.QuestText(source)
-    local q = source.quests and source.quests[1]
-    if not q then
-        return nil
-    end
-    local zone = ZoneList({ q[3] }, 1)
-    return zone ~= "" and string.format("%s (%s)", q[1], zone) or q[1]
-end
-
--- Lines describing where to get a recipe item, or nil.
-function ns.RecipeSourceText(itemID)
-    local src = ns.SOURCES and ns.SOURCES[itemID]
-    if not src then
-        return nil
-    end
-    local lines = {}
-    local vendors = ns.VendorText(src.vendors, 2)
-    if vendors ~= "" then
-        lines[#lines + 1] = string.format(ns.L["SOLD_BY"], vendors)
-    end
-    if src.drops then
-        lines[#lines + 1] = string.format(ns.L["DROPPED_BY"], ns.DropText(src, 2))
-    end
-    local quest = ns.QuestText(src)
-    if quest then
-        lines[#lines + 1] = string.format(ns.L["FROM_QUEST"], quest)
-    end
-    return #lines > 0 and table.concat(lines, "\n") or nil
 end
 
 -- One line saying where to get a material (fishing, vendors, monsters), or nil.
@@ -353,11 +282,158 @@ function ns.MaterialSourceText(itemID)
     return #parts > 0 and table.concat(parts, " ; ") or nil
 end
 
+-- Recipes the character knows. Profession recipes are not always in the
+-- spellbook, so the recipe list of the Cooking window is also read each
+-- time it opens and remembered for this character.
 function ns.KnowsRecipe(spellID)
+    if ns.charDB and ns.charDB.known and ns.charDB.known[spellID] then
+        return true
+    end
     if IsPlayerSpell and IsPlayerSpell(spellID) then
         return true
     end
     return IsSpellKnown and IsSpellKnown(spellID) or false
+end
+
+function ns.ScanKnownRecipes()
+    if not ns.charDB then
+        return
+    end
+    local known = ns.charDB.known or {}
+    ns.charDB.known = known
+    if C_TradeSkillUI and C_TradeSkillUI.GetAllRecipeIDs and C_TradeSkillUI.GetRecipeInfo then
+        for _, recipeID in ipairs(C_TradeSkillUI.GetAllRecipeIDs() or {}) do
+            local info = C_TradeSkillUI.GetRecipeInfo(recipeID)
+            if info and info.learned then
+                known[recipeID] = true
+            end
+        end
+    elseif GetNumTradeSkills and GetTradeSkillInfo and GetTradeSkillRecipeLink then
+        -- Older clients: read the list and take the spell ID from each link.
+        for i = 1, GetNumTradeSkills() do
+            local _, kind = GetTradeSkillInfo(i)
+            if kind and kind ~= "header" then
+                local link = GetTradeSkillRecipeLink(i)
+                local id = link and tonumber(link:match("enchant:(%d+)") or link:match("spell:(%d+)"))
+                if id then
+                    known[id] = true
+                end
+            end
+        end
+    end
+end
+
+----------------------------------------------------------------------
+-- Dishes for you (no UI here, so it can be tested on its own)
+----------------------------------------------------------------------
+
+local function BuffValue(dish, stat)
+    for _, b in ipairs(dish.buffs) do
+        if b[1] == stat then
+            return b[2]
+        end
+    end
+    return nil
+end
+
+-- False when the recipe can only be had by the other faction (for example
+-- a recipe sold only by Alliance vendors, for a Horde character).
+function ns.DishAvailable(dish)
+    if dish.source ~= "item" or ns.KnowsRecipe(dish.spell) then
+        return true
+    end
+    local src = ns.SOURCES[dish.item]
+    if not src then
+        return true
+    end
+    if src.drops or src.objects or src.note or src.world then
+        return true
+    end
+    for _, v in ipairs(src.vendors or {}) do
+        if SideOK(v[3]) then
+            return true
+        end
+    end
+    for _, q in ipairs(src.quests or {}) do
+        local side = q[5]
+        if not side or side == 3 or SideOK(side == 1 and "A" or side == 2 and "H" or "AH") then
+            return true
+        end
+    end
+    return false
+end
+
+-- "known", "learn" (the skill is high enough) or "later".
+function ns.DishStatus(dish, skill)
+    if ns.KnowsRecipe(dish.spell) then
+        return "known"
+    end
+    if dish.source == "known" and skill then
+        return "known"
+    end
+    if skill and skill >= dish.skill then
+        return "learn"
+    end
+    return "later"
+end
+
+-- Best dish for a stat that a character of this level can eat, and, when
+-- its recipe is out of reach for now, the best one already in reach.
+-- Returns best, inReach (inReach is nil when best is already in reach).
+function ns.BestDish(stat, level, skill)
+    local best, bestValue, reach, reachValue
+    local statusBonus = { known = 2, learn = 1, later = 0 }
+    for _, dish in ipairs(ns.DISHES) do
+        local value = BuffValue(dish, stat)
+        if value and dish.level <= level and ns.DishAvailable(dish) then
+            -- Bigger bonus first, then more health or mana, then the recipe
+            -- closest to hand (known, then learnable, then the lowest skill).
+            local score = value * 1e7 + (dish.hp + dish.mp) * 1000
+                + statusBonus[ns.DishStatus(dish, skill)] * 400 + (300 - dish.skill)
+            if not best or score > bestValue then
+                best, bestValue = dish, score
+            end
+            if ns.DishStatus(dish, skill) ~= "later" and (not reach or score > reachValue) then
+                reach, reachValue = dish, score
+            end
+        end
+    end
+    if best and ns.DishStatus(best, skill) == "later" and reach ~= best then
+        return best, reach
+    end
+    return best, nil
+end
+
+-- Stats to show: the class list, or every stat.
+function ns.DishStats(showAll)
+    if showAll then
+        return ns.ALL_STATS
+    end
+    local _, class = UnitClass("player")
+    return ns.CLASS_STATS[class or ""] or ns.ALL_STATS
+end
+
+function ns.DishBuffText(dish)
+    local parts = {}
+    for _, b in ipairs(dish.buffs) do
+        local key = "STAT_" .. b[1]
+        parts[#parts + 1] = string.format(ns.L[key] or "%d", b[2])
+    end
+    return table.concat(parts, ", ")
+end
+
+-- One line saying how to get the recipe of a dish.
+function ns.DishSourceText(dish)
+    if dish.source == "known" then
+        return ns.L["DISH_FROM_START"]
+    elseif dish.source == "trainer" then
+        return ns.L["DISH_FROM_TRAINER"]
+    elseif dish.source == "item" and dish.item then
+        local name = ns.GetItemName(dish.item) or ns.L["LOADING"]
+        local where = ns.RecipeSourceText(dish.item, 1)
+        return where and (name .. " : " .. where) or name
+    end
+    return ns.L["SOURCE_UNKNOWN"]
 end
 
 ----------------------------------------------------------------------
@@ -435,6 +511,9 @@ local function SyncWithProfession()
 end
 
 local function OnProfessionShown()
+    if IsOurProfessionOpen() then
+        ns.ScanKnownRecipes()
+    end
     SyncWithProfession()
     if not watcher and C_Timer and C_Timer.NewTicker then
         watcher = C_Timer.NewTicker(0.25, SyncWithProfession)
@@ -469,6 +548,7 @@ local defaults = {
     tab = "step",
     hideDone = false,
     autoOpen = true,
+    allStats = false,
 }
 
 local function InitDB()
@@ -479,6 +559,9 @@ local function InitDB()
         end
     end
     ns.db = CookingAssistantDB
+    CookingAssistantCharDB = CookingAssistantCharDB or {}
+    CookingAssistantCharDB.known = CookingAssistantCharDB.known or {}
+    ns.charDB = CookingAssistantCharDB
 end
 
 ----------------------------------------------------------------------
@@ -529,6 +612,11 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1)
         OnProfessionClosed()
         return
     end
+    if event == "TRADE_SKILL_LIST_UPDATE" and IsOurProfessionOpen() then
+        ns.ScanKnownRecipes()
+    elseif event == "NEW_RECIPE_LEARNED" and type(arg1) == "number" and ns.charDB then
+        ns.charDB.known[arg1] = true
+    end
     if event == "ADDON_LOADED" and arg1 == addonName then
         InitDB()
     elseif event == "PLAYER_LOGIN" then
@@ -550,6 +638,7 @@ SafeRegister("BANKFRAME_OPENED")
 SafeRegister("GET_ITEM_INFO_RECEIVED")
 SafeRegister("ITEM_DATA_LOAD_RESULT")
 SafeRegister("TRADE_SKILL_LIST_UPDATE")
+SafeRegister("NEW_RECIPE_LEARNED")
 SafeRegister("PLAYER_LEVEL_UP")
 SafeRegister("TRADE_SKILL_SHOW")
 SafeRegister("TRADE_SKILL_CLOSE")
@@ -564,6 +653,8 @@ SlashCmdList["COOKINGASSISTANT"] = function(msg)
     msg = strlower(strtrim(msg or ""))
     if msg == "list" or msg == "courses" or msg == "shop" then
         ns.ShowWindow("shop")
+    elseif msg == "food" or msg == "dishes" or msg == "plats" or msg == "pourtoi" then
+        ns.ShowWindow("dishes")
     elseif msg == "reset" then
         ns.ResetPosition()
         ns.Print(L["RESET_DONE"])

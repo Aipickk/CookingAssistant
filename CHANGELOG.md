@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- New "For you" tab: the best Well Fed dish for your level for each bonus that matters to your class, with its ingredients, whether you know the recipe, and where to get it (trainer, vendor, monster, quest). When the best dish is out of reach, it also shows the best one you can already make. "All bonuses" shows every bonus.
+- 122 dishes of WoW Forever, with their bonus and required level, from Wowhead (November 2026). Recipes only the other faction can get are left out.
+- Known recipes are now read from the Cooking window and remembered for each character.
+- New command: `/cka food` (`/cuisine plats`).
+
 ## 1.0.4
 
 - Fix: item names no longer stay on "Loading..." for items your character has never seen. The addon now also listens to the game's other item-data event and retries by itself for a few seconds.
@@ -32,6 +39,13 @@
 ---
 
 # Journal des modifications
+
+## 1.1.0
+
+- Nouvel onglet « Pour toi » : le meilleur plat « Bien nourri » pour ton niveau pour chaque bonus utile à ta classe, avec ses ingrédients, si tu connais la recette et où la trouver (maître, vendeur, monstre, quête). Quand le meilleur plat est hors de portée, il montre aussi le meilleur que tu peux déjà faire. « Tous les bonus » affiche tous les bonus.
+- Les 122 plats de WoW Forever, avec leur bonus et leur niveau requis, d'après Wowhead (novembre 2026). Les recettes réservées à l'autre faction ne sont pas proposées.
+- Les recettes connues sont maintenant lues dans la fenêtre de Cuisine et retenues pour chaque personnage.
+- Nouvelle commande : `/cuisine plats` (`/cka food`).
 
 ## 1.0.4
 

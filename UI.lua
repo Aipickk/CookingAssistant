@@ -35,6 +35,7 @@ local C = {
 
 local frame
 local ui = {}
+local BuildDishesPage, RefreshDishesPage
 
 ----------------------------------------------------------------------
 -- Building blocks
@@ -280,9 +281,10 @@ local function BuildShell()
 
     -- Tabs
     ui.tabs = {}
-    local tabWidth = (INNER - 6) / 2
-    local labels = { step = L["TAB_STEP"], shop = L["TAB_SHOP"] }
-    for i, key in ipairs({ "step", "shop" }) do
+    local tabWidth = (INNER - 12) / 3
+    local labels = { step = L["TAB_STEP"], shop = L["TAB_SHOP"], dishes = L["TAB_DISHES"] }
+    local order = { "step", "shop", "dishes" }
+    for i, key in ipairs(order) do
         local tab = FlatButton(frame, tabWidth, 26, labels[key])
         tab.key = key
         tab.underline = tab:CreateTexture(nil, "OVERLAY")
@@ -294,14 +296,14 @@ local function BuildShell()
             ns.SelectTab(self.key)
         end)
         ui.tabs[key] = tab
-        if i == 2 then
-            tab:SetPoint("LEFT", ui.tabs.step, "RIGHT", 6, 0)
+        if i > 1 then
+            tab:SetPoint("LEFT", ui.tabs[order[i - 1]], "RIGHT", 6, 0)
         end
     end
 
     -- Pages share the space under the tabs.
     ui.pages = {}
-    for _, key in ipairs({ "step", "shop" }) do
+    for _, key in ipairs({ "step", "shop", "dishes" }) do
         local page = CreateFrame("Frame", nil, frame)
         page:SetPoint("TOPLEFT", ui.tabs.step, "BOTTOMLEFT", 0, -10)
         page:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -PAD, PAD)
@@ -613,6 +615,200 @@ local function RefreshShopPage(skill)
 end
 
 ----------------------------------------------------------------------
+-- Dishes for you: the best dish for each useful stat at your level
+----------------------------------------------------------------------
+
+local DISH_GAP = 4
+
+local function DishRow(parent, width)
+    local row = CreateFrame("Frame", nil, parent)
+    row:SetWidth(width)
+    row:EnableMouse(true)
+
+    local hover = row:CreateTexture(nil, "BACKGROUND")
+    hover:SetAllPoints()
+    hover:SetColorTexture(1, 1, 1, 0.05)
+    hover:Hide()
+
+    row.icon = Icon(row, 30)
+    row.icon:SetPoint("TOPLEFT", 4, -4)
+
+    row.buff = Text(row, "GameFontNormalSmall", C.gold)
+    row.buff:SetPoint("TOPRIGHT", -6, -5)
+    row.buff:SetJustifyH("RIGHT")
+
+    row.name = Text(row, "GameFontHighlight")
+    row.name:SetPoint("TOPLEFT", row.icon, "TOPRIGHT", 8, 0)
+    row.name:SetPoint("RIGHT", row.buff, "LEFT", -8, 0)
+
+    row.status = Text(row, "GameFontHighlightSmall", C.muted, width - 50)
+    row.status:SetPoint("TOPLEFT", row.name, "BOTTOMLEFT", 0, -3)
+
+    row.mats = Text(row, "GameFontDisableSmall", C.muted, width - 50)
+    row.mats:SetPoint("TOPLEFT", row.status, "BOTTOMLEFT", 0, -2)
+
+    row:SetScript("OnEnter", function(self)
+        hover:Show()
+        ShowTooltip(self)
+    end)
+    row:SetScript("OnLeave", function()
+        hover:Hide()
+        HideTooltip()
+    end)
+    return row
+end
+
+local function UpdateDishThumb()
+    local scroll, child = ui.dScroll, ui.dChild
+    local visible = scroll:GetHeight()
+    local total = child:GetHeight()
+    if total <= visible then
+        ui.dThumb:Hide()
+        return
+    end
+    local thumbHeight = math.max(24, visible * visible / total)
+    local offset = (visible - thumbHeight) * (scroll:GetVerticalScroll() / (total - visible))
+    ui.dThumb:SetHeight(thumbHeight)
+    ui.dThumb:ClearAllPoints()
+    ui.dThumb:SetPoint("TOPRIGHT", scroll, "TOPRIGHT", 6, -offset)
+    ui.dThumb:Show()
+end
+
+local function DishScrollBy(delta)
+    local scroll = ui.dScroll
+    local maxScroll = math.max(0, ui.dChild:GetHeight() - scroll:GetHeight())
+    local value = scroll:GetVerticalScroll() - delta * ROW_HEIGHT * 2
+    scroll:SetVerticalScroll(math.max(0, math.min(value, maxScroll)))
+    UpdateDishThumb()
+end
+
+BuildDishesPage = function()
+    local page = ui.pages.dishes
+    local width = INNER
+
+    ui.dishSummary = Text(page, "GameFontHighlight", C.text, width - 130)
+    ui.dishSummary:SetPoint("TOPLEFT", 2, -4)
+
+    ui.allStats = FlatButton(page, 122, 22, "")
+    ui.allStats:SetPoint("TOPRIGHT", 0, 0)
+    ui.allStats:SetScript("OnClick", function()
+        ns.db.allStats = not ns.db.allStats
+        ns.Refresh()
+    end)
+
+    local list = Box(page, C.card, C.cardBorder)
+    list:SetPoint("TOPLEFT", 0, -32)
+    list:SetPoint("BOTTOMRIGHT", 0, 22)
+
+    local scroll = CreateFrame("ScrollFrame", nil, list)
+    scroll:SetPoint("TOPLEFT", 4, -4)
+    scroll:SetPoint("BOTTOMRIGHT", -10, 4)
+    scroll:EnableMouseWheel(true)
+    scroll:SetScript("OnMouseWheel", function(_, delta)
+        DishScrollBy(delta)
+    end)
+    ui.dScroll = scroll
+
+    local child = CreateFrame("Frame", nil, scroll)
+    child:SetSize(width - 18, 1)
+    scroll:SetScrollChild(child)
+    ui.dChild = child
+
+    ui.dThumb = list:CreateTexture(nil, "OVERLAY")
+    ui.dThumb:SetWidth(3)
+    ui.dThumb:SetColorTexture(unpack(C.skillBar))
+
+    ui.dishRows = {}
+
+    ui.dishEmpty = Text(child, "GameFontHighlight", C.muted, width - 30)
+    ui.dishEmpty:SetPoint("TOPLEFT", 8, -10)
+
+    ui.dishNote = Text(page, "GameFontDisableSmall", C.muted, width)
+    ui.dishNote:SetPoint("BOTTOMLEFT", 2, 2)
+    ui.dishNote:SetText(L["DISHES_NOTE"])
+end
+
+local function MatsText(dish)
+    local parts = {}
+    for _, mat in ipairs(dish.mats) do
+        local name = ns.GetItemName(mat[1]) or L["LOADING"]
+        parts[#parts + 1] = mat[2] > 1 and string.format("%s x%d", name, mat[2]) or name
+    end
+    return string.format(L["DISH_MATS"], table.concat(parts, ", "))
+end
+
+local function StatusText(dish, skill, prefix)
+    local status = ns.DishStatus(dish, skill)
+    local text, color
+    if status == "known" then
+        text, color = L["DISH_KNOWN"], C.green
+    elseif status == "learn" then
+        text, color = string.format(L["DISH_LEARN"], ns.DishSourceText(dish)), C.gold
+    else
+        text, color = string.format(L["DISH_LATER"], dish.skill, ns.DishSourceText(dish)), C.muted
+    end
+    if prefix then
+        text = prefix .. " " .. text
+    end
+    return text, color
+end
+
+RefreshDishesPage = function(skill)
+    ui.allStats.label:SetText(ns.db.allStats and L["CLASS_STATS"] or L["ALL_STATS"])
+    local level = UnitLevel("player") or 1
+    local className = UnitClass("player") or ""
+    ui.dishSummary:SetText(string.format(L["DISHES_SUMMARY"], level, className))
+
+    local shown, y = 0, 0
+    local function AddRow(dish, stat, prefix)
+        shown = shown + 1
+        local row = ui.dishRows[shown]
+        if not row then
+            row = DishRow(ui.dChild, INNER - 18)
+            ui.dishRows[shown] = row
+        end
+        row.icon.texture:SetTexture(ns.GetItemIcon(dish.product) or QUESTION)
+        row.name:SetText(ns.GetItemName(dish.product) or ns.GetSpellName(dish.spell) or L["LOADING"])
+        row.tipKind, row.tipID = "item", dish.product
+        row.buff:SetText(ns.DishBuffText(dish))
+        local status, color = StatusText(dish, skill, prefix)
+        row.status:SetText(status)
+        row.status:SetTextColor(unpack(color))
+        row.mats:SetText(MatsText(dish))
+        local height = math.max(40, 6 + 14 + 3 + row.status:GetStringHeight() + 2 + row.mats:GetStringHeight() + 6)
+        row:SetHeight(height)
+        row:ClearAllPoints()
+        row:SetPoint("TOPLEFT", 0, -y)
+        row:Show()
+        y = y + height + DISH_GAP
+    end
+
+    local seen = {}
+    for _, stat in ipairs(ns.DishStats(ns.db.allStats)) do
+        local best, reach = ns.BestDish(stat, level, skill)
+        if best and not seen[best] then
+            seen[best] = true
+            AddRow(best, stat)
+            if reach and not seen[reach] then
+                seen[reach] = true
+                AddRow(reach, stat, L["DISH_MEANWHILE"])
+            end
+        end
+    end
+    for i = shown + 1, #ui.dishRows do
+        ui.dishRows[i]:Hide()
+    end
+    if shown == 0 then
+        ui.dishEmpty:SetText(L["DISHES_NONE"])
+        ui.dishEmpty:Show()
+    else
+        ui.dishEmpty:Hide()
+    end
+    ui.dChild:SetHeight(math.max(1, y))
+    DishScrollBy(0)
+end
+
+----------------------------------------------------------------------
 -- Public functions
 ----------------------------------------------------------------------
 
@@ -623,6 +819,7 @@ function ns.CreateUI()
     BuildShell()
     BuildStepPage()
     BuildShopPage()
+    BuildDishesPage()
     RestorePosition()
 end
 
@@ -724,6 +921,8 @@ function ns.Refresh()
 
     if ns.db.tab == "shop" then
         RefreshShopPage(skill)
+    elseif ns.db.tab == "dishes" then
+        RefreshDishesPage(skill)
     else
         RefreshStepPage(skill)
     end

@@ -1,19 +1,22 @@
 ## Interface: 16001
 ## Title: Cooking Assistant
 ## Title-frFR: Assistant Cuisine
-## Notes: Shows your next Cooking step from 1 to 300, where to get each recipe and ingredient, and a shopping list.
-## Notes-frFR: Affiche ta prochaine étape de Cuisine de 1 à 300, où trouver chaque recette et ingrédient, et une liste de courses.
+## Notes: Shows your next Cooking step from 1 to 300, where to get each recipe and ingredient, a shopping list, and the best dishes for your level and class.
+## Notes-frFR: Affiche ta prochaine étape de Cuisine de 1 à 300, où trouver chaque recette et ingrédient, une liste de courses, et les meilleurs plats pour ton niveau et ta classe.
 ## Author: Aipickk
-## Version: 1.0.4
+## Version: 1.1.0
 ## Category: Professions
 ## Category-frFR: Métiers
 ## IconTexture: Interface\AddOns\CookingAssistant\Media\Logo
 ## SavedVariables: CookingAssistantDB
+## SavedVariablesPerCharacter: CookingAssistantCharDB
 ## AddonCompartmentFunc: CookingAssistant_OnAddonCompartmentClick
 
 Locales\enUS.lua
 Locales\frFR.lua
 Data.lua
+Dishes.lua
+Sources.lua
 Core.lua
 UI.lua
 Options.lua
