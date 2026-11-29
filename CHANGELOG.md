@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Fix: closing the profession window no longer brings back a window it had hidden on another profession tab. Closing the profession window now closes the assistants with it, including one you had opened with the minimap button.
+
 ## 1.1.1
 
 - Fix: a window opened with the minimap button no longer stays on screen when the profession window shows another profession, so the assistants no longer stack. It comes back on its own profession tab, and when the profession window closes.
@@ -43,6 +47,10 @@
 ---
 
 # Journal des modifications
+
+## 1.1.2
+
+- Correction : fermer la fenêtre de métier ne fait plus réapparaître une fenêtre qu'elle avait cachée sur l'onglet d'un autre métier. Fermer la fenêtre de métier ferme maintenant les assistants avec elle, même celui que tu avais ouvert avec le bouton de la minicarte.
 
 ## 1.1.1
 

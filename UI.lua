@@ -875,6 +875,10 @@ function ns.HideAutoOpened()
     end
 end
 
+function ns.IsWindowShown()
+    return frame ~= nil and frame:IsShown()
+end
+
 -- Hidden for a while because the profession window shows another
 -- profession. Returns true if the window was on screen.
 function ns.SuspendWindow()
