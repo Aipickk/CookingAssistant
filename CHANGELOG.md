@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- New look, "Spices": warm paprika red with a saffron-to-chili band, so the window can be recognised at a glance.
+- New fonts: Fraunces for titles and Inter for text (SIL Open Font License, in Media\Fonts). If the game can't load them, it keeps its own font.
+
 ## 1.1.2
 
 - Fix: closing the profession window no longer brings back a window it had hidden on another profession tab. Closing the profession window now closes the assistants with it, including one you had opened with the minimap button.
@@ -47,6 +52,11 @@
 ---
 
 # Journal des modifications
+
+## 1.2.0
+
+- Nouvelle apparence, « Épices » : rouge paprika chaud avec un bandeau du safran au piment, pour reconnaître la fenêtre au premier coup d'œil.
+- Nouvelles polices : Fraunces pour les titres et Inter pour le texte (licence SIL Open Font License, dans Media\Fonts). Si le jeu ne peut pas les charger, il garde sa propre police.
 
 ## 1.1.2
 

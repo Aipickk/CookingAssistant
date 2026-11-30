@@ -40,6 +40,10 @@
 
 MIT. Made by Aipickk.
 
+## Fonts
+
+The window uses Fraunces and Inter, under the SIL Open Font License (license files in Media/Fonts).
+
 ---
 
 # Assistant Cuisine
@@ -83,3 +87,7 @@ MIT. Made by Aipickk.
 ## Licence
 
 MIT. Créé par Aipickk.
+
+## Polices
+
+La fenêtre utilise Fraunces et Inter, sous licence SIL Open Font License (fichiers de licence dans Media/Fonts).

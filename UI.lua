@@ -32,6 +32,9 @@ local C = {
     tabOn      = { 0.22, 0.14, 0.11, 1 },
     tabOff     = { 0.10, 0.07, 0.06, 1 },
 }
+for key, value in pairs(ns.THEME.colors) do
+    C[key] = value
+end
 
 local frame
 local ui = {}
@@ -55,6 +58,7 @@ end
 
 local function Text(parent, font, color, wrapWidth)
     local t = parent:CreateFontString(nil, "OVERLAY", font)
+    ns.ThemeFont(t, font)
     t:SetJustifyH("LEFT")
     t:SetTextColor(unpack(color or C.text))
     if wrapWidth then
@@ -226,6 +230,7 @@ local function BuildShell()
     frame:SetFrameStrata("MEDIUM")
     frame:SetClampedToScreen(true)
     Paint(frame, C.bg, C.border)
+    ns.ThemeDecorate(frame)
     frame:SetMovable(true)
     frame:EnableMouse(true)
     frame:RegisterForDrag("LeftButton")

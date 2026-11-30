@@ -163,6 +163,7 @@ local function Checkbox(parent, label, get, set)
     fill:SetPoint("BOTTOMRIGHT", -3, 3)
     fill:SetColorTexture(GOLD[1], GOLD[2], GOLD[3])
     local text = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    if ns.ThemeFont then ns.ThemeFont(text, "GameFontHighlight") end
     text:SetPoint("LEFT", box, "RIGHT", 8, 0)
     text:SetText(label)
     b.Refresh = function()
@@ -188,10 +189,14 @@ local function CreatePage()
     logo:SetTexture(ns.OPTIONS.logo)
 
     local title = p:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+
+    if ns.ThemeFont then ns.ThemeFont(title, "GameFontNormalLarge") end
     title:SetPoint("TOPLEFT", logo, "TOPRIGHT", 10, -6)
     title:SetText(L["TITLE"])
 
     local sub = p:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+
+    if ns.ThemeFont then ns.ThemeFont(sub, "GameFontHighlightSmall") end
     sub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -4)
     sub:SetTextColor(MUTED[1], MUTED[2], MUTED[3])
     sub:SetText(L["SUBTITLE"])
@@ -219,12 +224,16 @@ local function CreatePage()
     end
 
     local help = p:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+
+    if ns.ThemeFont then ns.ThemeFont(help, "GameFontHighlight") end
     help:SetPoint("TOPLEFT", last, "BOTTOMLEFT", 0, -16)
     help:SetWidth(560)
     help:SetJustifyH("LEFT")
     help:SetText(L["HELP"])
 
     local author = p:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+
+    if ns.ThemeFont then ns.ThemeFont(author, "GameFontDisableSmall") end
     author:SetPoint("TOPLEFT", help, "BOTTOMLEFT", 0, -16)
     author:SetText("Aipickk")
 
