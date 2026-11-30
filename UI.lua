@@ -277,6 +277,11 @@ local function BuildShell()
     ui.skillBar:SetWidth(INNER)
     ui.skillText = Text(ui.skillBar, "GameFontHighlightSmall", C.text)
     ui.skillText:SetPoint("CENTER")
+    -- Outlined, so it stays readable over the filled part of the bar.
+    local skillFont, skillSize = ui.skillText:GetFont()
+    if skillFont then
+        ui.skillText:SetFont(skillFont, skillSize, "OUTLINE")
+    end
 
     -- Rank banner (shown only when a new rank can be trained)
     ui.banner = Box(frame, C.banner, C.skillBar)

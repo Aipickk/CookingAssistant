@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.1
+
+- "For you" tab: the recipe lines read cleanly ("Cooking 75 needed – Recipe: ... – On the monsters: ...") instead of mixing colons and full stops.
+- The note under the "For you" list is shorter and no longer runs into the border.
+- French: numbers and their % sign stay on the same line.
+- Zone names no longer show the English name in brackets after the French one ("Gangrebois (Felwood)"), and Thunder Bluff is written in French on a French client.
+- The skill bar text is outlined, so it stays readable over the filled part of the bar.
+- Shorter source line at the bottom of the window, so it no longer runs into the border.
+- Counts now read "3 / 20" in French, with no more "1 objets".
+
 ## 1.2.0
 
 - New look, "Spices": warm paprika red with a saffron-to-chili band, so the window can be recognised at a glance.
@@ -52,6 +62,16 @@
 ---
 
 # Journal des modifications
+
+## 1.2.1
+
+- Onglet « Pour toi » : les lignes de recette se lisent proprement (« Cuisine 75 requise – Recette : ... – Sur les monstres : ... ») au lieu de mélanger deux-points et points.
+- La note sous la liste « Pour toi » est plus courte et ne déborde plus sur la bordure.
+- Les nombres et leur signe % restent sur la même ligne.
+- Les noms de zone n'affichent plus le nom anglais entre parenthèses (« Gangrebois (Felwood) »), et Thunder Bluff s'écrit Les Pitons-du-Tonnerre sur un client français.
+- Le texte de la barre de compétence est entouré d'un contour : il reste lisible sur la partie remplie de la barre.
+- Ligne de source plus courte en bas de la fenêtre : elle ne déborde plus sur la bordure.
+- Les compteurs s'écrivent « 3 / 20 » : plus de « 1 objets ».
 
 ## 1.2.0
 
