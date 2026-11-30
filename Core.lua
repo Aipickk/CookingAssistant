@@ -431,7 +431,7 @@ function ns.DishSourceText(dish)
     elseif dish.source == "item" and dish.item then
         local name = ns.GetItemName(dish.item) or ns.L["LOADING"]
         local where = ns.RecipeSourceText(dish.item, 1)
-        return where and (name .. " – " .. where) or name
+        return where and (name .. " · " .. where) or name
     end
     return ns.L["SOURCE_UNKNOWN"]
 end

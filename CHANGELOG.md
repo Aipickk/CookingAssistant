@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.2
+
+- "For you" tab: the parts of a recipe line are separated by " · " (the dash was stuck to the word before it).
+- Step tab: "To get: Recipe: ..." instead of "Recipe to get: Recipe: ...".
+- The skill bar text now has a soft shadow instead of a thick outline: cleaner and still readable over the filled bar.
+- The window now sits above the game's unit frames and other buttons, which no longer show through it.
+- Shopping list: the "Hide ready" button is hidden while the profession isn't learned.
+
 ## 1.2.1
 
 - "For you" tab: the recipe lines read cleanly ("Cooking 75 needed – Recipe: ... – On the monsters: ...") instead of mixing colons and full stops.
@@ -62,6 +70,14 @@
 ---
 
 # Journal des modifications
+
+## 1.2.2
+
+- Onglet « Pour toi » : les parties d'une ligne de recette sont séparées par « · » (le tiret était collé au mot d'avant).
+- Onglet Étape : « À obtenir : Recette : ... » au lieu de « Recette à obtenir : Recette : ... ».
+- Le texte de la barre de compétence a maintenant une ombre légère au lieu d'un contour épais : plus net, toujours lisible sur la barre remplie.
+- La fenêtre passe au-dessus des cadres de personnage du jeu et des autres boutons, qui ne s'affichent plus par-dessus.
+- Liste de courses : le bouton « Masquer réunis » est caché tant que le métier n'est pas appris.
 
 ## 1.2.1
 

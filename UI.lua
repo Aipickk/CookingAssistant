@@ -227,7 +227,7 @@ end
 local function BuildShell()
     frame = CreateFrame("Frame", "CookingAssistantFrame", UIParent, "BackdropTemplate")
     frame:SetSize(WIDTH, HEIGHT)
-    frame:SetFrameStrata("MEDIUM")
+    frame:SetFrameStrata("HIGH")
     frame:SetClampedToScreen(true)
     Paint(frame, C.bg, C.border)
     ns.ThemeDecorate(frame)
@@ -277,11 +277,9 @@ local function BuildShell()
     ui.skillBar:SetWidth(INNER)
     ui.skillText = Text(ui.skillBar, "GameFontHighlightSmall", C.text)
     ui.skillText:SetPoint("CENTER")
-    -- Outlined, so it stays readable over the filled part of the bar.
-    local skillFont, skillSize = ui.skillText:GetFont()
-    if skillFont then
-        ui.skillText:SetFont(skillFont, skillSize, "OUTLINE")
-    end
+    -- A dark shadow keeps it readable over the filled part of the bar.
+    ui.skillText:SetShadowColor(0, 0, 0, 1)
+    ui.skillText:SetShadowOffset(1, -1)
 
     -- Rank banner (shown only when a new rank can be trained)
     ui.banner = Box(frame, C.banner, C.skillBar)
@@ -605,6 +603,8 @@ local function RefreshShopPage(skill)
         ui.shopRows[i]:Hide()
     end
 
+    -- Nothing to hide while the profession isn't learned.
+    ui.hideDone:SetShown(skill ~= nil)
     if not skill then
         ui.shopSummary:SetText(L["NOT_LEARNED"])
     elseif #list == 0 then
