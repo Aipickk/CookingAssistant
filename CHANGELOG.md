@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4
+
+- French client: the names WoW Forever added since Classic (vendors, trainers, monsters and quests) are now in French too, from Wowhead's French WoW Forever pages.
+
 ## 1.2.3
 
 - French client: the names of vendors, trainers, monsters, quests and containers are now in French ("Naal Cours-la-Brume", "Condor redoutable"). Names WoW Forever added since Classic stay in English for now.
