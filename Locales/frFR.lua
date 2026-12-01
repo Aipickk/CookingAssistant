@@ -87,3 +87,13 @@ L["IN_OBJECT"] = "Dans %s"
 L["DROPS_IN"] = "Tombe en %s"
 L["WORLD_DROP"] = "Butin rare sur beaucoup de monstres"
 L["WORLD_DROP_EX"] = "Butin rare sur beaucoup de monstres, par exemple %s"
+
+-- Faveur marchande (Autorité commerciale d'Azeroth / Transports logistiques Durotar)
+L["SOLD_FOR_FAVOR"] = "Vendue par %s contre %d Faveurs marchandes"
+L["FAVOR_REP"] = ", %s requis (%s)"
+L["REP_F"] = "Amical"
+L["REP_H"] = "Honoré"
+L["FAVOR_CAMP_A"] = "Autorité commerciale d'Azeroth"
+L["FAVOR_CAMP_H"] = "Transports logistiques Durotar"
+L["FAVOR_HOW_A"] = "Faveur marchande : remplis des Caisses égarées (butin, hôtel des ventes) et rapporte-les à Marcy Fournier, au camp de l'Autorité commerciale d'Azeroth (Three Corners, à l'ouest des Carmines)."
+L["FAVOR_HOW_H"] = "Faveur marchande : remplis des Caisses égarées (butin, hôtel des ventes) et rapporte-les à Dokimi, au camp des Transports logistiques Durotar (à l'ouest de la Croisée, Les Tarides)."

@@ -145,7 +145,8 @@ ns.DISHES = {
 
 -- Where to get each recipe item. Same format as ns.SOURCES; zones are area
 -- IDs. Quests: { name, questID, zone (0 when Wowhead gives none),
--- character level, side 1 Alliance / 2 Horde / 3 both }.
+-- character level, side 1 Alliance / 2 Horde / 3 both }. favor: { Merchant's
+-- Favor cost, reputation needed with the camp ("F" Friendly, "H" Honored) }.
 ns.DISH_SOURCES = {
     [728] = { vendors = { { "Kendor Kabonka", { 1519 }, "A" } }, quests = { { "Westfall Stew", 38, 40, 9, 1 } } },
     [2697] = { vendors = { { "Kendor Kabonka", { 1519 }, "A" } }, quests = { { "Goretusk Liver Pie", 22, 40, 9, 1 } } },
@@ -221,12 +222,12 @@ ns.DISH_SOURCES = {
     [249882] = { drops = { { "Woodpaw Mystic", { 357 }, "42-43" } }, dropCount = 1 },
     [249883] = { drops = { { "Marsh Oracle", { 8 }, "44-45" } }, dropCount = 1 },
     [249884] = { drops = { { "Deadwind Ogre Mage", { 41 }, "55-57" } }, dropCount = 1 },
-    [249885] = { vendors = { { "Aza'bek", { 17 }, "H" }, { "Kalsey Sanden", { 44 }, "A" } } },
-    [249886] = { vendors = { { "Aza'bek", { 17 }, "H" }, { "Kalsey Sanden", { 44 }, "A" } } },
-    [249887] = { vendors = { { "Aza'bek", { 17 }, "H" }, { "Kalsey Sanden", { 44 }, "A" } } },
-    [249888] = { vendors = { { "Aza'bek", { 17 }, "H" }, { "Kalsey Sanden", { 44 }, "A" } } },
-    [249889] = { vendors = { { "Aza'bek", { 17 }, "H" }, { "Kalsey Sanden", { 44 }, "A" } } },
-    [249890] = { vendors = { { "Aza'bek", { 17 }, "H" }, { "Kalsey Sanden", { 44 }, "A" } } },
+    [249885] = { favor = { 30 }, vendors = { { "Aza'bek", { 17 }, "H" }, { "Kalsey Sanden", { 44 }, "A" } } },
+    [249886] = { favor = { 30 }, vendors = { { "Aza'bek", { 17 }, "H" }, { "Kalsey Sanden", { 44 }, "A" } } },
+    [249887] = { favor = { 30 }, vendors = { { "Aza'bek", { 17 }, "H" }, { "Kalsey Sanden", { 44 }, "A" } } },
+    [249888] = { favor = { 60, "F" }, vendors = { { "Aza'bek", { 17 }, "H" }, { "Kalsey Sanden", { 44 }, "A" } } },
+    [249889] = { favor = { 60, "F" }, vendors = { { "Aza'bek", { 17 }, "H" }, { "Kalsey Sanden", { 44 }, "A" } } },
+    [249890] = { favor = { 90, "H" }, vendors = { { "Aza'bek", { 17 }, "H" }, { "Kalsey Sanden", { 44 }, "A" } } },
     [250173] = { vendors = { { "Qia", { 618 }, "AH" } } },
     [250174] = { note = "SOURCE_UNKNOWN" },
     [250175] = { drops = { { "Monstrous Plaguebat", { 139 }, "56-58" } }, dropCount = 1 },

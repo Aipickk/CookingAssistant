@@ -86,3 +86,13 @@ L["IN_OBJECT"] = "Found in %s"
 L["DROPS_IN"] = "Drops in %s"
 L["WORLD_DROP"] = "Rare drop from many monsters"
 L["WORLD_DROP_EX"] = "Rare drop from many monsters, for example %s"
+
+-- Merchant's Favor (Azeroth Commerce Authority / Durotar Supply and Logistics)
+L["SOLD_FOR_FAVOR"] = "Sold by %s for %d Merchant's Favor"
+L["FAVOR_REP"] = ", %s required (%s)"
+L["REP_F"] = "Friendly"
+L["REP_H"] = "Honored"
+L["FAVOR_CAMP_A"] = "Azeroth Commerce Authority"
+L["FAVOR_CAMP_H"] = "Durotar Supply and Logistics"
+L["FAVOR_HOW_A"] = "Merchant's Favor: fill Waylaid Crates (world drops, auction house) and hand them in to Marcy Baker at the Azeroth Commerce Authority camp (Three Corners, west of Redridge Mountains)."
+L["FAVOR_HOW_H"] = "Merchant's Favor: fill Waylaid Crates (world drops, auction house) and hand them in to Dokimi at the Durotar Supply and Logistics camp (west of the Crossroads, The Barrens)."

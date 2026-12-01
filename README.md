@@ -15,6 +15,7 @@
 - Opens by itself next to the Cooking window, and closes with it. You can turn this off in the settings.
 - Recipe and item names come from the game, so they appear in your client's language. The interface is in English and French.
 - Hover a recipe or an ingredient to see its tooltip.
+- **Merchant's Favor**: the 6 recipes sold by the Azeroth Commerce Authority (Alliance) and Durotar Supply and Logistics (Horde) camps show their price in Merchant's Favor, the reputation they need (Friendly or Honored) and how to earn the Favor (fill Waylaid Crates and hand them in at the camp).
 
 ## Commands
 
@@ -67,6 +68,7 @@ The window uses Fraunces and Inter, under the SIL Open Font License (license fil
 - S'ouvre tout seul à côté de la fenêtre de Cuisine et se ferme avec elle. Tu peux le désactiver dans les réglages.
 - Les noms des recettes et des objets viennent du jeu, dans la langue de ton client. L'interface est en français et en anglais.
 - Survole une recette ou un ingrédient pour voir son infobulle.
+- **Faveur marchande** : les 6 recettes vendues par les camps de l'Autorité commerciale d'Azeroth (Alliance) et des Transports logistiques Durotar (Horde) indiquent leur prix en Faveurs marchandes, la réputation demandée (Amical ou Honoré) et comment gagner la Faveur (remplir des Caisses égarées et les rapporter au camp).
 
 ## Commandes
 

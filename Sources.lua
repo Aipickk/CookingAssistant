@@ -125,6 +125,20 @@ function ns.QuestText(source)
     return nil
 end
 
+-- "Sold by X (Zone) for 60 Merchant's Favor, Friendly required (camp)"
+-- for the recipes of the Azeroth Commerce Authority and Durotar Supply and
+-- Logistics camps. favor = { cost, "F" (Friendly) or "H" (Honored) or nil }.
+function ns.FavorText(vendors, favor)
+    local L = ns.L
+    local text = string.format(L["SOLD_FOR_FAVOR"], vendors, favor[1])
+    local rank = favor[2] and L["REP_" .. favor[2]]
+    if rank then
+        local camp = Faction() == "Horde" and L["FAVOR_CAMP_H"] or L["FAVOR_CAMP_A"]
+        text = text .. string.format(L["FAVOR_REP"], rank, camp)
+    end
+    return text
+end
+
 -- Lines describing where to get a recipe item, or nil.
 -- "max" limits the number of lines (default: all).
 function ns.RecipeSourceText(itemID, max)
@@ -136,7 +150,11 @@ function ns.RecipeSourceText(itemID, max)
     local lines = {}
     local vendors = ns.VendorText(src.vendors, 2)
     if vendors ~= "" then
-        lines[#lines + 1] = string.format(L["SOLD_BY"], vendors)
+        if src.favor then
+            lines[#lines + 1] = ns.FavorText(vendors, src.favor)
+        else
+            lines[#lines + 1] = string.format(L["SOLD_BY"], vendors)
+        end
     end
     if src.drops and src.world then
         -- dropped by many monsters: give two examples
@@ -168,6 +186,10 @@ function ns.RecipeSourceText(itemID, max)
     end
     if src.world and #lines == 0 then
         lines[#lines + 1] = L["WORLD_DROP"]
+    end
+    if src.favor and vendors ~= "" then
+        -- last, so a short list drops it first
+        lines[#lines + 1] = Faction() == "Horde" and L["FAVOR_HOW_H"] or L["FAVOR_HOW_A"]
     end
     if #lines == 0 then
         return nil
