@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.3
+
+- French client: the names of vendors, trainers, monsters, quests and containers are now in French ("Naal Cours-la-Brume", "Condor redoutable"). Names WoW Forever added since Classic stay in English for now.
+- French: the Artisan quest is now called by its French name, "Surprise de palourdes" from Dirge Hachillico.
+
 ## 1.2.2
 
 - "For you" tab: the parts of a recipe line are separated by " · " (the dash was stuck to the word before it).
