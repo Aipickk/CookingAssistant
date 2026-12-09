@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Merchant's Favor help updated for the 8 December 2026 hotfixes: the new one-time camp quests "You're Hired!" (3 more crates: 25 Favor, 3000 reputation) and "Special Deliveries" (3 Craftsman's Writs: 30 Favor, 4000 reputation), and Craftsman's Writs, now one-time quests worth 175 / 225 / 300 reputation and up to 1g / 2g 50s / 6g (Journeyman / Expert / Artisan; Expert from level 20, Artisan from level 35).
+
 ## 1.3.0
 
 - Merchant's Favor: the recipes sold by the Azeroth Commerce Authority and Durotar Supply and Logistics camps now show their price in Merchant's Favor and the reputation they need (Friendly or Honored), with how to earn the Favor.
