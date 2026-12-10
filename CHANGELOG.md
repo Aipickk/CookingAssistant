@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+- Fix: the first time you opened the window after logging in, some of its texts could stay empty until a /reload. The window's fonts now load as soon as you log in, and its texts are written again once the fonts are ready.
+
 ## 1.4.0
 
 - New **Camp** tab: the camp objects of the profession, whether you know each one, where to learn it and its materials: Basic Campfire Kit (trainer), Journeyman Campfire Kit (blueprint from Lord Serpentis, Wailing Caverns, skill 90), Cookie's Feast (blueprint from Cookie, The Deadmines, skill 140), Expert Campfire Kit (blueprint from Slavecrusher Grox, skill 200) and Iron Oven (blueprint from Quartermaster Zigris, Lower Blackrock Spire, skill 300).
