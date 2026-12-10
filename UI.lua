@@ -289,9 +289,9 @@ local function BuildShell()
 
     -- Tabs
     ui.tabs = {}
-    local tabWidth = (INNER - 12) / 3
-    local labels = { step = L["TAB_STEP"], shop = L["TAB_SHOP"], dishes = L["TAB_DISHES"] }
-    local order = { "step", "shop", "dishes" }
+    local order = { "step", "shop", "dishes", "camp" }
+    local labels = { step = L["TAB_STEP"], shop = L["TAB_SHOP"], dishes = L["TAB_DISHES"], camp = ns.CAMP_TEXT and ns.CAMP_TEXT.TAB or "Camp" }
+    local tabWidth = (INNER - 6 * (#order - 1)) / #order
     for i, key in ipairs(order) do
         local tab = FlatButton(frame, tabWidth, 26, labels[key])
         tab.key = key
@@ -311,7 +311,7 @@ local function BuildShell()
 
     -- Pages share the space under the tabs.
     ui.pages = {}
-    for _, key in ipairs({ "step", "shop", "dishes" }) do
+    for _, key in ipairs(order) do
         local page = CreateFrame("Frame", nil, frame)
         page:SetPoint("TOPLEFT", ui.tabs.step, "BOTTOMLEFT", 0, -10)
         page:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -PAD, PAD)
@@ -830,6 +830,7 @@ function ns.CreateUI()
     BuildStepPage()
     BuildShopPage()
     BuildDishesPage()
+    ns.BuildCampPage(ui.pages.camp, INNER)
     RestorePosition()
 end
 
@@ -951,7 +952,9 @@ function ns.Refresh()
     end
     PlaceTabs(rank ~= nil)
 
-    if ns.db.tab == "shop" then
+    if ns.db.tab == "camp" then
+        ns.RefreshCampPage(skill)
+    elseif ns.db.tab == "shop" then
         RefreshShopPage(skill)
     elseif ns.db.tab == "dishes" then
         RefreshDishesPage(skill)

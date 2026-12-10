@@ -134,7 +134,11 @@ function ns.FavorText(vendors, favor)
     local rank = favor[2] and L["REP_" .. favor[2]]
     if rank then
         local camp = Faction() == "Horde" and L["FAVOR_CAMP_H"] or L["FAVOR_CAMP_A"]
-        text = text .. string.format(L["FAVOR_REP"], rank, camp)
+        local short = ""
+        if ns.RepShort then
+            short = ns.RepShort(Faction() == "Horde" and "Durotar Supply and Logistics" or "Azeroth Commerce Authority", favor[2])
+        end
+        text = text .. string.format(L["FAVOR_REP"], rank, camp) .. short
     end
     return text
 end
@@ -153,7 +157,15 @@ function ns.RecipeSourceText(itemID, max)
         if src.favor then
             lines[#lines + 1] = ns.FavorText(vendors, src.favor)
         else
-            lines[#lines + 1] = string.format(L["SOLD_BY"], vendors)
+            local line = string.format(L["SOLD_BY"], vendors)
+            if src.rep and L["REP_" .. src.rep[2]] then
+                -- reputation the vendor asks for, e.g. Timbermaw Hold - Friendly,
+                -- and how much the player still needs (Reputation.lua)
+                local short = ns.RepShort and ns.RepShort(src.rep[1], src.rep[2]) or ""
+                local name = ns.RepName and ns.RepName(src.rep[1]) or ns.LocName(src.rep[1])
+                line = line .. string.format(L["REP_NEEDED"], name, L["REP_" .. src.rep[2]] .. short)
+            end
+            lines[#lines + 1] = line
         end
     end
     if src.drops and src.world then

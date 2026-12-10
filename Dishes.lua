@@ -248,7 +248,7 @@ ns.DISH_SOURCES = {
     [251526] = { drops = { { "Tharil'zun", { 44 }, "24" }, { "Greater Tarantula", { 44 }, "18-19" }, { "Blackrock Sentry", { 44 }, "21-22" } }, dropCount = 27, world = true },
     [263511] = { quests = { { "Restocking the Larders", 92553, 16593, 4, 3 } } },
     [263513] = { quests = { { "Crab Season", 93317, 16593, 4, 3 } } },
-    [274415] = { vendors = { { "Dala Fairmaw", { 616 }, "AH" } } },
+    [274415] = { rep = { "Barkskin Burrow", "F" }, vendors = { { "Dala Fairmaw", { 616 }, "AH" } } },
     [274972] = { vendors = { { "Fimbo Greasemitz", { 16591 }, "AH" } }, quests = { { "A Taste of the Sea", 95121, 16591, 36, 3 } } },
     [274977] = { vendors = { { "Na'zok", { 16591 }, "H" }, { "Martha Wellsworth", { 16591 }, "A" } }, quests = { { "Paletusk Harvesting", 95162, 16591, 38, 2 } } },
     [286153] = { objects = { { "Recipe: Raw Plated Armorfish", { 41 } } } },

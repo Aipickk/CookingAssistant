@@ -103,4 +103,8 @@ ns.NAMES_FR = {
     ["Wulmort Jinglepocket"] = "Karfour Tintinnabourse",
     ["Wunna Darkmane"] = "Wunna Sombre-Crin",
     ["Young Stranglethorn Raptor"] = "Jeune raptor de Strangleronce",
+    ["Cookie"] = "Macaron",
+    ["Lord Serpentis"] = "Seigneur Serpentis",
+    ["Quartermaster Zigris"] = "Intendant Zigris",
+    ["Slavecrusher Grox"] = "Brise-esclave Grox",
 }

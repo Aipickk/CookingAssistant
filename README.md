@@ -16,6 +16,7 @@
 - Recipe and item names come from the game, so they appear in your client's language. The interface is in English and French.
 - Hover a recipe or an ingredient to see its tooltip.
 - **Merchant's Favor**: the 6 recipes sold by the Azeroth Commerce Authority (Alliance) and Durotar Supply and Logistics (Horde) camps show their price in Merchant's Favor, the reputation they need (Friendly or Honored) and how to earn the Favor (fill Waylaid Crates and hand them in at the camp).
+- **Camp tab**: the camp objects of the profession (Basic Campfire Kit (trainer), Journeyman Campfire Kit (blueprint from Lord Serpentis, Wailing Caverns, skill 90), Cookie's Feast (blueprint from Cookie, The Deadmines, skill 140), Expert Campfire Kit (blueprint from Slavecrusher Grox, skill 200) and Iron Oven (blueprint from Quartermaster Zigris, Lower Blackrock Spire, skill 300)), whether you know each one, and its materials. Below, every reputation your recipes ask for: your standing, how much you still need, and how to gain it (repeatable turn-ins with the items and how many, quests and zones). Recipes sold against a reputation also show how much you still need.
 
 ## Commands
 
@@ -69,6 +70,7 @@ The window uses Fraunces and Inter, under the SIL Open Font License (license fil
 - Les noms des recettes et des objets viennent du jeu, dans la langue de ton client. L'interface est en français et en anglais.
 - Survole une recette ou un ingrédient pour voir son infobulle.
 - **Faveur marchande** : les 6 recettes vendues par les camps de l'Autorité commerciale d'Azeroth (Alliance) et des Transports logistiques Durotar (Horde) indiquent leur prix en Faveurs marchandes, la réputation demandée (Amical ou Honoré) et comment gagner la Faveur (remplir des Caisses égarées et les rapporter au camp).
+- **Onglet Camp** : les objets de camp du métier (Kit de feu de camp basique (maître), Kit de feu de camp de compagnon (plan sur le Seigneur Serpentis, Cavernes des Lamentations, compétence 90), Festin de Macaron (plan sur Macaron, Les Mortemines, compétence 140), Kit de feu de camp de spécialiste (plan sur Brise-esclave Grox, compétence 200) et Four en fer (plan sur l'Intendant Zigris, bas du pic Rochenoire, compétence 300)), si tu connais chacun, et ses composants. En dessous, chaque réputation que demandent tes recettes : où tu en es, combien il te manque et comment la gagner (objets à rendre en boucle et combien, quêtes et zones). Les recettes vendues contre une réputation indiquent aussi combien il te manque.
 
 ## Commandes
 
