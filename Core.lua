@@ -601,6 +601,7 @@ local defaults = {
     hideDone = false,
     autoOpen = true,
     allStats = false,
+    showPrices = true,
 }
 
 local function InitDB()

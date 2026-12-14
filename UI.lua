@@ -11,7 +11,11 @@ local INNER = WIDTH - PAD * 2
 local ROW_HEIGHT = 34
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local LOGO = "Interface\\AddOns\\CookingAssistant\\Media\\Logo"
-ns.OPTIONS = { logo = LOGO, angle = 275, checks = { { "AUTO_OPEN", function() return ns.db.autoOpen end, function(v) ns.db.autoOpen = v end } } }
+ns.OPTIONS = { logo = LOGO, angle = 275, checks = {
+    { "AUTO_OPEN", function() return ns.db.autoOpen end, function(v) ns.db.autoOpen = v end },
+    { "SHOW_PRICES", function() return ns.db.showPrices ~= false end,
+        function(v) ns.db.showPrices = v; ns.QueueRefresh() end },
+} }
 local QUESTION = "Interface\\Icons\\INV_Misc_QuestionMark"
 
 -- Kitchen palette: dark hearth with warm ember accents.
@@ -104,6 +108,10 @@ local function ShowTooltip(owner)
     GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
     if owner.tipKind == "item" then
         GameTooltip:SetItemByID(owner.tipID)
+        if owner.isMaterial and ns.PriceTooltip then
+            ns.PriceTooltip(GameTooltip, owner.tipID)
+            GameTooltip:Show()
+        end
     else
         GameTooltip:SetSpellByID(owner.tipID)
     end
@@ -132,9 +140,13 @@ local function MaterialRow(parent, width)
     row.count:SetPoint("TOPRIGHT", -6, -5)
     row.count:SetJustifyH("RIGHT")
 
+    row.price = Text(row, "GameFontHighlightSmall", C.muted)
+    row.price:SetPoint("RIGHT", row.count, "LEFT", -10, 0)
+    row.price:SetJustifyH("RIGHT")
+
     row.name = Text(row, "GameFontHighlight")
     row.name:SetPoint("TOPLEFT", row.icon, "TOPRIGHT", 8, 1)
-    row.name:SetPoint("RIGHT", row.count, "LEFT", -8, 0)
+    row.name:SetPoint("RIGHT", row.price, "LEFT", -8, 0)
 
     row.bar = Bar(row, 4, C.green)
     row.bar:SetPoint("BOTTOMLEFT", row.icon, "BOTTOMRIGHT", 8, 1)
@@ -156,7 +168,16 @@ local function FillMaterialRow(row, itemID, need, kind)
     row.icon.texture:SetTexture(ns.GetItemIcon(itemID) or QUESTION)
     row.name:SetText(ns.GetItemName(itemID) or L["LOADING"])
     row.tipKind, row.tipID = "item", itemID
+    row.isMaterial = kind ~= "craft"
+    row.price:SetText("")
     row:Show()
+    if kind ~= "craft" and have < need and ns.AuctionPrice then
+        -- Cost of the missing units at the auction house, when known.
+        local price = ns.AuctionPrice(itemID)
+        if price then
+            row.price:SetText("~" .. ns.Money(price * (need - have)))
+        end
+    end
     if kind == "craft" then
         -- Extra parts to make: "need" already takes the bags into account.
         row.count:SetText(string.format(L["CRAFT_EXTRA"], need))
@@ -397,6 +418,7 @@ local function BuildStepPage()
         ui.matRows[i] = row
     end
 
+    ui.costNote = Text(mats, "GameFontHighlightSmall", C.gold, width - 20)
     ui.whereNote = Text(mats, "GameFontHighlightSmall", C.text, width - 20)
 
     ui.nextStep = Text(page, "GameFontHighlightSmall", C.muted, width)
@@ -467,6 +489,22 @@ local function RefreshStepPage(skill)
         end
     end
     local y = 26 + #mats * ROW_HEIGHT + 6
+    -- Cost of what is still missing for this step, at the auction house.
+    local cost, _, unknown = ns.MissingCost(mats)
+    if cost > 0 then
+        local text = string.format(L["MATERIALS_COST"], ns.Money(cost))
+        if unknown > 0 then
+            text = text .. " " .. string.format(L["COST_UNKNOWN"], unknown)
+        end
+        ui.costNote:ClearAllPoints()
+        ui.costNote:SetPoint("TOPLEFT", 10, -y)
+        ui.costNote:SetText(text)
+        ui.costNote:Show()
+        ns.RedrawText(ui.costNote)
+        y = y + ui.costNote:GetStringHeight() + 8
+    else
+        ui.costNote:Hide()
+    end
     local where = {}
     for _, mat in ipairs(mats) do
         local text = ns.MaterialSourceText(mat[1])
@@ -542,7 +580,7 @@ local function BuildShopPage()
 
     local list = Box(page, C.card, C.cardBorder)
     list:SetPoint("TOPLEFT", 0, -32)
-    list:SetPoint("BOTTOMRIGHT", 0, 22)
+    list:SetPoint("BOTTOMRIGHT", 0, 40)
 
     local scroll = CreateFrame("ScrollFrame", nil, list)
     scroll:SetPoint("TOPLEFT", 4, -4)
@@ -566,6 +604,9 @@ local function BuildShopPage()
 
     ui.shopEmpty = Text(child, "GameFontHighlight", C.muted, width - 30)
     ui.shopEmpty:SetPoint("TOPLEFT", 8, -10)
+
+    ui.shopCost = Text(page, "GameFontHighlightSmall", C.text, width)
+    ui.shopCost:SetPoint("BOTTOMLEFT", 2, 20)
 
     ui.bankNote = Text(page, "GameFontDisableSmall", C.muted, width)
     ui.bankNote:SetPoint("BOTTOMLEFT", 2, 2)
@@ -612,6 +653,22 @@ local function RefreshShopPage(skill)
     else
         ui.shopSummary:SetText(string.format(L["SHOP_SUMMARY"], skill, doneCount, buyCount))
     end
+
+    local cost, priced, unknown = ns.MissingCost(list)
+    if not skill or #list == 0 or ns.db.showPrices == false then
+        ui.shopCost:SetText("")
+    elseif priced == 0 and unknown == 0 then
+        ui.shopCost:SetText(L["SHOP_COST_NONE"])
+    elseif priced == 0 then
+        ui.shopCost:SetText(L["SHOP_COST_NO_PRICE"])
+    else
+        local text = string.format(L["SHOP_COST"], ns.Money(cost))
+        if unknown > 0 then
+            text = text .. " " .. string.format(L["COST_UNKNOWN"], unknown)
+        end
+        ui.shopCost:SetText(text)
+    end
+    ns.RedrawText(ui.shopCost)
 
     if shown == 0 then
         ui.shopEmpty:SetText(skill and L["SHOPPING_NOTHING"] or L["NOT_LEARNED_HINT"])

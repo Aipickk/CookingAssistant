@@ -11,6 +11,7 @@
 - Reminds you to train the next rank when you reach it. For Expert, it tells you which book to buy and who sells it; for Artisan, which quest to do and where.
 - Reminder that your Basic Campfire spell is enough to cook anywhere.
 - Shopping list from your current skill to 300, with a progress bar per ingredient and a button to hide what you already have.
+- **Auction House prices**: each missing material shows what it costs at the Auction House, with the total for the current step and for the whole shopping list. Prices come from your own Auction House searches, from Gold Rush when it is installed (full scans), or from Auctionator or TSM. The tooltip shows the price of one unit, where it comes from and how old it is. Materials sold by a merchant (threads, dyes, salt, flux, vials, spices...) are left out. Can be turned off in the settings.
 - "For you" tab: for each bonus that matters to your class (for example Agility, Attack Power and Stamina for a Hunter), the best Well Fed dish you can eat at your level, with its ingredients and whether you already know the recipe, can learn it now, or need more skill. It tells you where to get the recipe (trainer, vendor and zone, monster with zone and level, quest), and when the best dish is still out of reach, the best one you can already make. A button shows every bonus (Spirit, Crit, Armor, Fishing...). Recipes only the other faction can get are left out.
 - Opens by itself next to the Cooking window, and closes with it. You can turn this off in the settings.
 - Recipe and item names come from the game, so they appear in your client's language. The interface is in English and French.
@@ -22,6 +23,7 @@
 
 - `/cka` or `/cuisine`: show or hide the window
 - `/cka list` or `/cuisine courses`: open the shopping list tab
+- **Prix à l'hôtel des ventes** : chaque composant qui manque affiche son prix à l'hôtel des ventes, avec le total pour l'étape en cours et pour toute la liste de courses. Les prix viennent de tes propres recherches à l'hôtel des ventes, de Gold Rush s'il est installé (relevés complets), ou d'Auctionator ou TSM. L'infobulle montre le prix d'une unité, d'où il vient et de quand il date. Les composants vendus par un marchand (fils, teintures, sel, flux, fioles, épices…) sont laissés de côté. Se désactive dans les réglages.
 - `/cka food` or `/cuisine plats`: open the "For you" tab
 - `/cka reset`: move the window back to its default position
 - `/cka minimap` or `/cuisine minicarte`: show or hide the minimap button
